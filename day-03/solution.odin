@@ -13,18 +13,16 @@ main :: proc() {
 	fmt.println(it)
 
 
+	stride := strings.index_byte(it, '\n') + 1 // 142
 	count_squares := 0
 	for char, i in it {
-		//if char == '\n' {
-		//home	fmt.println(i)
-		//}
-		// -> Length of a "Line" in our "Forest" is 142
 		if char == '#' {
 			j := 0
 			for tmp in it[i + 1:] {
+				if tmp == '\n' {break}
 				if tmp == '#' {
 					pos := j + i + 1
-					distance := (j + 1) * 142
+					distance := (j + 1) * stride
 					if pos + distance < len(it) &&
 					   it[i + distance] == '#' &&
 					   it[pos + distance] == '#' {
